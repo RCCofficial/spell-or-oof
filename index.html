@@ -7,9 +7,7 @@
 <title>SPELL OR OOF</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -41,16 +39,12 @@ h1 {
 #stats {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
   margin-bottom: 25px;
   font-weight: bold;
   font-size: 17px;
 }
 
-#level {
-  color: #4e9bff;
-  margin-bottom: 15px;
-}
+#level { color: #4e9bff; margin-bottom: 15px; }
 
 #instruction {
   font-size: 19px;
@@ -106,12 +100,63 @@ button {
   font-weight: bold;
 }
 
+.small {
+  color: #8fa1bb;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+/* INTRO */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 25px;
+  background: linear-gradient(
+    45deg,
+    red, orange, yellow, lime, cyan, blue, violet
+  );
+  background-size: 400% 400%;
+  animation: rainbow 5s linear infinite;
+}
+
+@keyframes rainbow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+#introText {
+  font-size: 35px;
+  font-weight: 1000;
+  color: white;
+  text-shadow: 3px 3px 5px black;
+}
+
+#goodLuck {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 21;
+  background: black;
+  justify-content: center;
+  align-items: center;
+  color: #A40000;
+  font-size: 48px;
+  font-weight: 1000;
+}
+
+/* GAME OVER */
 #gameOver {
   display: none;
   position: fixed;
   inset: 0;
   background: black;
-  z-index: 10;
+  z-index: 30;
   justify-content: center;
   align-items: center;
   flex-direction: column;
@@ -120,7 +165,6 @@ button {
 #oof {
   font-size: 75px;
   font-weight: 1000;
-  color: white;
 }
 
 #ded {
@@ -134,12 +178,6 @@ button {
   color: white;
   padding: 16px 35px;
   font-size: 20px;
-}
-
-.small {
-  color: #8fa1bb;
-  font-size: 13px;
-  margin-top: 20px;
 }
 </style>
 </head>
@@ -168,16 +206,25 @@ button {
     placeholder="Type the plural..."
     autocomplete="off"
     autocapitalize="none"
+    disabled
   >
 
   <button id="submitBtn" onclick="checkAnswer()">SUBMIT</button>
-
   <button id="repeatBtn" onclick="playWord()">🔊 REPEAT WORD</button>
 
   <div id="message"></div>
-
   <div class="small">Two mistakes and you're OOF.</div>
 </div>
+
+<div id="intro">
+  <div id="introText">
+    Welcome!<br>
+    Here Will Be Easy Words..<br>
+    Right?
+  </div>
+</div>
+
+<div id="goodLuck">Good Luck</div>
 
 <div id="gameOver">
   <div id="oof">OOF</div>
@@ -199,7 +246,6 @@ const wordLevels = [
     ["shoe", ["shoes"]],
     ["bird", ["birds"]]
   ],
-
   [
     ["box", ["boxes"]],
     ["bus", ["buses"]],
@@ -212,7 +258,6 @@ const wordLevels = [
     ["story", ["stories"]],
     ["watch", ["watches"]]
   ],
-
   [
     ["leaf", ["leaves"]],
     ["wolf", ["wolves"]],
@@ -225,7 +270,6 @@ const wordLevels = [
     ["echo", ["echoes"]],
     ["loaf", ["loaves"]]
   ],
-
   [
     ["child", ["children"]],
     ["person", ["people"]],
@@ -238,7 +282,6 @@ const wordLevels = [
     ["ox", ["oxen"]],
     ["die", ["dice"]]
   ],
-
   [
     ["cactus", ["cacti", "cactuses"]],
     ["fungus", ["fungi", "funguses"]],
@@ -251,7 +294,6 @@ const wordLevels = [
     ["nucleus", ["nuclei"]],
     ["radius", ["radii", "radiuses"]]
   ],
-
   [
     ["index", ["indices", "indexes"]],
     ["appendix", ["appendices", "appendixes"]],
@@ -264,18 +306,23 @@ const wordLevels = [
     ["stimulus", ["stimuli"]],
     ["alumnus", ["alumni"]]
   ],
-
   [
-    ["sheep", ["sheep"]],
-    ["deer", ["deer"]],
-    ["fish", ["fish", "fishes"]],
-    ["species", ["species"]],
-    ["series", ["series"]],
-    ["aircraft", ["aircraft"]],
-    ["moose", ["moose"]],
-    ["salmon", ["salmon", "salmons"]],
-    ["trout", ["trout", "trouts"]],
-    ["bison", ["bison", "bisons"]]
+    ["phenomenon", ["phenomena"]],
+    ["chrysalis", ["chrysalides", "chrysalises"]],
+    ["omission", ["omissions"]],
+    ["onomatopoeia", ["onomatopoeias"]],
+    ["hypothesis", ["hypotheses"]],
+    ["bureau", ["bureaus", "bureaux"]],
+    ["diagnosis", ["diagnoses"]],
+    ["ox", ["oxen"]],
+    ["larva", ["larvae", "larvas"]],
+    ["criterion", ["criteria"]],
+    ["synthesis", ["syntheses"]],
+    ["matrix", ["matrices", "matrixes"]],
+    ["erratum", ["errata"]],
+    ["appendix", ["appendices", "appendixes"]],
+    ["vortex", ["vortices", "vortexes"]],
+    ["seraph", ["seraphim", "seraphs"]]
   ]
 ];
 
@@ -284,7 +331,8 @@ let lives = 2;
 let currentWord = null;
 let timeLeft = 30;
 let timer = null;
-let locked = false;
+let locked = true;
+let selectedVoice = null;
 
 const scoreText = document.getElementById("score");
 const livesText = document.getElementById("lives");
@@ -293,9 +341,7 @@ const answerInput = document.getElementById("answer");
 const message = document.getElementById("message");
 const levelText = document.getElementById("level");
 
-let selectedVoice = null;
-
-// Pick a good available English voice.
+/* NARRATOR VOICE */
 function chooseVoice() {
   const voices = speechSynthesis.getVoices();
 
@@ -303,7 +349,7 @@ function chooseVoice() {
     v.lang && v.lang.toLowerCase().startsWith("en")
   );
 
-  const preferredNames = [
+  const preferred = [
     "Samantha",
     "Ava",
     "Jenny",
@@ -311,21 +357,25 @@ function chooseVoice() {
     "Google US English"
   ];
 
-  for (const name of preferredNames) {
-    const match = englishVoices.find(v =>
+  selectedVoice = null;
+
+  for (const name of preferred) {
+    const found = englishVoices.find(v =>
       v.name.toLowerCase().includes(name.toLowerCase())
     );
 
-    if (match) {
-      selectedVoice = match;
-      return;
+    if (found) {
+      selectedVoice = found;
+      break;
     }
   }
 
-  selectedVoice =
-    englishVoices.find(v => v.lang.toLowerCase() === "en-us") ||
-    englishVoices[0] ||
-    null;
+  if (!selectedVoice) {
+    selectedVoice =
+      englishVoices.find(v => v.lang.toLowerCase() === "en-us") ||
+      englishVoices[0] ||
+      null;
+  }
 }
 
 chooseVoice();
@@ -334,7 +384,6 @@ if ("onvoiceschanged" in speechSynthesis) {
   speechSynthesis.onvoiceschanged = chooseVoice;
 }
 
-// Narrator settings
 function playWord() {
   if (!currentWord || locked) return;
 
@@ -347,8 +396,8 @@ function playWord() {
   }
 
   speech.lang = "en-US";
-  speech.rate = 0.90;
-  speech.pitch = 1.15;
+  speech.rate = 0.82;
+  speech.pitch = 1.35;
   speech.volume = 1;
 
   speechSynthesis.speak(speech);
@@ -367,7 +416,6 @@ function newRound() {
   levelText.textContent = "LEVEL " + (level + 1);
 
   const words = wordLevels[level];
-
   currentWord = words[Math.floor(Math.random() * words.length)];
 
   answerInput.value = "";
@@ -392,9 +440,7 @@ function newRound() {
 }
 
 function normalize(text) {
-  return text
-    .toLowerCase()
-    .trim()
+  return text.toLowerCase().trim()
     .replace(/[.!?,'"]/g, "")
     .replace(/\s+/g, " ");
 }
@@ -403,7 +449,6 @@ function checkAnswer() {
   if (locked || !currentWord) return;
 
   const typed = normalize(answerInput.value);
-
   if (!typed) return;
 
   const acceptedAnswers = currentWord[1].map(normalize);
@@ -485,9 +530,18 @@ answerInput.addEventListener("keydown", event => {
   }
 });
 
-newRound();
-</script>
+/* INTRO SEQUENCE */
+setTimeout(() => {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("goodLuck").style.display = "flex";
+}, 5000);
 
+setTimeout(() => {
+  document.getElementById("goodLuck").style.display = "none";
+  locked = false;
+  newRound();
+}, 7000);
+
+</script>
 </body>
 </html>
-<!-- republish -->
