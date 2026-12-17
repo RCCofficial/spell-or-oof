@@ -3,341 +3,355 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spell or OOF</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #101010;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101010;color:white;
+ font-family:Arial,sans-serif;text-align:center
 }
-#intro, #goodLuck, #gameOver {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  z-index: 5;
+#intro,#goodLuck,#gameOver{
+ position:fixed;inset:0;z-index:5;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center
 }
-#intro {
-  background: linear-gradient(120deg, red, orange, yellow, green, blue, purple);
-  background-size: 300% 300%;
-  animation: rainbow 3s infinite alternate;
+#intro{
+ background:linear-gradient(120deg,red,orange,yellow,green,blue,purple);
+ background-size:300% 300%;
+ animation:rainbow 3s infinite alternate
 }
-@keyframes rainbow {
-  from { background-position: 0% 50%; }
-  to { background-position: 100% 50%; }
+@keyframes rainbow{
+ from{background-position:0% 50%}
+ to{background-position:100% 50%}
 }
-#intro h1 { font-size: 42px; }
-#goodLuck, #gameOver { background: black; }
-#goodLuck {
-  display: none;
-  color: #A40000;
-  font-size: 42px;
-  font-weight: bold;
+#intro h1{font-size:42px}
+#goodLuck,#gameOver{background:black;display:none}
+#goodLuck{color:#A40000;font-size:42px;font-weight:bold}
+#gameOver h1{font-size:65px;margin:0}
+#gameOver p{font-size:22px}
+#restart{
+ display:none;background:#4e9bff;color:white;
+ padding:14px 30px;font-size:20px
 }
-#gameOver { display: none; }
-#gameOver h1 {
-  font-size: 65px;
-  color: white;
-  margin: 0;
+#game{padding:25px 12px}
+h1{margin-bottom:10px}
+#mode{color:#ff3434;font-weight:bold;letter-spacing:3px}
+#stats{
+ display:flex;justify-content:center;
+ gap:18px;flex-wrap:wrap;margin:25px 0;font-size:19px
 }
-#gameOver p { font-size: 22px; }
-#restart {
-  display: none;
-  margin-top: 20px;
-  background: #4e9bff;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 14px 30px;
-  font-size: 20px;
-  font-weight: bold;
+#word{font-size:25px;margin:25px 0}
+input{
+ width:90%;max-width:400px;padding:15px;
+ font-size:22px;border:2px solid #555;
+ border-radius:10px;text-align:center;
+ background:#222;color:white
 }
-#game { padding: 25px 15px; }
-h1 { margin-bottom: 10px; }
-#mode {
-  color: #ff3434;
-  font-weight: bold;
-  letter-spacing: 3px;
-  font-size: 18px;
+button{
+ cursor:pointer;padding:13px 22px;margin:10px 5px;
+ border:0;border-radius:9px;font-size:17px;font-weight:bold
 }
-#stats {
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-  margin: 25px 0;
-  font-size: 20px;
-}
-#word {
-  font-size: 28px;
-  margin: 25px 0;
-}
-input {
-  width: 90%;
-  max-width: 400px;
-  padding: 15px;
-  font-size: 22px;
-  border: 2px solid #555;
-  border-radius: 10px;
-  text-align: center;
-  background: #222;
-  color: white;
-}
-button {
-  cursor: pointer;
-  padding: 13px 22px;
-  margin: 10px 5px;
-  border: none;
-  border-radius: 9px;
-  font-size: 17px;
-  font-weight: bold;
-}
-#submit { background: #ff3434; color: white; }
-#repeat { background: #444; color: white; }
-#message { min-height: 30px; font-size: 19px; }
+#submit{background:#ff3434;color:white}
+#repeat{background:#444;color:white}
+#message{min-height:30px;font-size:19px;margin-top:10px}
 </style>
 </head>
 <body>
 
 <div id="intro">
-  <h1>Welcome!</h1>
-  <h2>Here Will Be Easy Words..</h2>
-  <h2>Right?</h2>
+ <h1>Welcome!</h1>
+ <h2>Here Will Be Easy Words..</h2>
+ <h2>Right?</h2>
 </div>
 
 <div id="goodLuck">Good Luck</div>
 
 <div id="game">
-  <h1>SPELL OR OOF</h1>
-  <div id="mode">NIGHTMARE ONLY</div>
+ <h1>SPELL OR OOF</h1>
+ <div id="mode">NIGHTMARE ONLY</div>
 
-  <div id="stats">
-    <div>❤️ Lives: <span id="lives">2</span></div>
-    <div>⏱️ Time: <span id="timer">30</span></div>
-    <div>⭐ Score: <span id="score">0</span></div>
-  </div>
+ <div id="stats">
+  <div>❤️ Lives: <span id="lives">2</span></div>
+  <div>⏱️ Time: <span id="timer">30</span></div>
+  <div>⭐ Score: <span id="score">0</span></div>
+ </div>
 
-  <div id="word">Listen carefully...</div>
+ <div id="word">Listen carefully...</div>
 
-  <input id="answer" type="text"
-    autocomplete="off"
-    autocapitalize="none"
-    spellcheck="false">
+ <input id="answer" type="text"
+  autocomplete="off" autocapitalize="none"
+  spellcheck="false">
 
-  <div>
-    <button id="submit">SUBMIT</button>
-    <button id="repeat">REPEAT WORD</button>
-  </div>
+ <div>
+  <button id="submit">SUBMIT</button>
+  <button id="repeat">REPEAT WORD</button>
+ </div>
 
-  <div id="message"></div>
+ <div id="message"></div>
 </div>
 
 <div id="gameOver">
-  <h1>OOF</h1>
-  <p id="ded" style="display:none;">welp I guess you ded lol</p>
-  <button id="restart">RESTART</button>
+ <h1>OOF</h1>
+ <p id="ded" style="display:none">welp I guess you ded lol</p>
+ <button id="restart">RESTART</button>
 </div>
 
 <script>
-const nightmareWords = [
-  ["phenomenon", ["phenomena"]],
-  ["chrysalis", ["chrysalides", "chrysalises"]],
-  ["omission", ["omissions"]],
-  ["onomatopoeia", ["onomatopoeias"]],
-  ["hypothesis", ["hypotheses"]],
-  ["bureau", ["bureaus", "bureaux"]],
-  ["diagnosis", ["diagnoses"]],
-  ["ox", ["oxen"]],
-  ["larva", ["larvae", "larvas"]],
-  ["criterion", ["criteria"]],
-  ["synthesis", ["syntheses"]],
-  ["matrix", ["matrices", "matrixes"]],
-  ["erratum", ["errata"]],
-  ["appendix", ["appendices", "appendixes"]],
-  ["vortex", ["vortices", "vortexes"]],
-  ["seraph", ["seraphim", "seraphs"]]
-];
+const roots = `
+apple banana orange grape peach pear plum lemon melon berry cherry mango coconut carrot potato tomato onion pepper bean pea corn cucumber pumpkin cabbage lettuce celery broccoli radish turnip beet mushroom
+cat dog rabbit hamster kitten puppy horse donkey cow goat sheep pig chicken duck goose turkey bird eagle owl parrot penguin shark whale dolphin turtle frog lizard snake insect spider ant bee butterfly beetle worm snail crab lobster fish
+book pencil pen marker crayon eraser ruler notebook folder sticker card letter envelope stamp box bag backpack basket bottle cup plate bowl spoon fork knife napkin towel blanket pillow sheet mattress chair table desk couch sofa shelf drawer cabinet door window wall roof floor ceiling carpet lamp clock mirror picture frame
+house home apartment cabin barn shed garage garden yard farm school classroom library office store shop market bakery hospital museum theater church park playground beach forest desert mountain valley river lake ocean island bridge road street sidewalk path trail tunnel station airport harbor castle tower palace hotel restaurant kitchen bedroom bathroom hallway attic basement porch balcony fence gate
+teacher student doctor nurse farmer baker cook artist painter singer dancer actor writer reader player runner swimmer coach friend neighbor parent mother father brother sister child baby person family team group class club crowd audience band orchestra choir army village city town country state planet star moon sun cloud storm rainbow flame shadow voice song dance game toy doll ball bat glove helmet shoe sock shirt dress skirt coat jacket sweater hat cap scarf belt button pocket zipper ring necklace bracelet watch
+tree flower plant leaf branch root seed bush vine rose tulip daisy sunflower cactus fern pine oak maple willow palm fruit vegetable
+computer tablet phone camera radio television screen keyboard mouse monitor printer speaker cable battery charger robot machine engine wheel tire car truck bus train bicycle scooter motorcycle airplane helicopter boat ship submarine rocket tractor wagon cart
+hammer nail screw wrench drill saw shovel rake hoe bucket hose brush broom mop sponge comb toothbrush jar can pan pot kettle oven stove fridge freezer sink faucet shower bathtub toilet
+cake cookie pie muffin pancake waffle sandwich pizza burger taco noodle soup salad egg sausage cracker candy doughnut donut pretzel
+blouse boot uniform costume mask cape badge sleeve collar puzzle riddle question answer story poem chapter page word sentence paragraph number symbol shape circle square triangle rectangle line point angle pattern color idea plan dream wish secret clue treasure prize medal trophy ribbon balloon kite flag banner sign poster map globe compass calendar diary journal magazine newspaper comic photograph painting drawing sculpture model block brick dollhouse marble yo-yo frisbee skateboard
+candle match lantern flashlight torch bulb switch plug socket cord wire pipe chain rope string thread needle pin hook latch lock key cupcake
+apple basket bucket button candle castle cherry city class cloud coach cookie country cousin crown dance desk dish doctor donkey dress drum
+eagle ear elbow engine eye face factory fairy feather field finger firefly flag floor flute forest fork fountain fox friend frog garden ghost gift girl glove goat goldfish goose grape grass green house hill horse hotel housekeeper ice icecream insect island jacket jewel journey judge jungle kangaroo kettle king kitten knee ladder lady lake lamb lamp leaf leg lemon lesson library lighthouse lion lizard lock lunch machine magician mailbox map marble market mask meadow medal medicine memory menu mitten monkey moon morning mother mountain movie museum music box
+napkin necklace nest newspaper night noodle nose notebook nurse ocean onion orange orchard oven owl package page paint painter palace panda paper parrot party passenger pasta path peach pear pencil penguin penny pepper person pet photograph piano picnic picture pig pillow pilot pineapple pirate planet plant plate playground plumber pocket poem police pony pool popcorn poster potato present prince princess prize puppy puzzle queen quilt rabbit race radio rainbow raincoat ranch rat recipe restaurant ring river road robot rocket rose rug ruler sail sailor salad sandwich school science scissors screen sea shell ship shirt shoe shop shoulder shovel shower sidewalk signal singer sister skateboard skirt sky slipper snowman soccer sock soldier song spaceship spider spoon spring square squirrel stage star station statue stone storm story strawberry student suitcase summer sun sunflower supermarket sweater swing table tablet teacher team teddy bear telephone television tent theater thief thumb ticket tiger toilet tomato tooth toothpaste towel toy train tree triangle truck turtle umbrella uncle uniform valley vase vegetable vehicle village violin visitor volcano wagon waiter wallet wall watch waterfall watermelon wedding whale wheel whistle window winter witch wolf woman wood worker world writer xylophone yard zebra zipper zoo
+`.trim().split(/\s+/);
 
-let currentWord;
-let lives = 2;
-let score = 0;
-let time = 30;
+// Ensure the bank contains exactly 500 different roots.
+const wordBank = [...new Set(roots)].slice(0,500);
+
+const irregular = {
+ child:["children"],
+ person:["people"],
+ man:["men"],
+ woman:["women"],
+ tooth:["teeth"],
+ foot:["feet"],
+ goose:["geese"],
+ mouse:["mice"],
+ ox:["oxen"],
+ sheep:["sheep"],
+ fish:["fish"],
+ deer:["deer"],
+ leaf:["leaves"],
+ wolf:["wolves"],
+ knife:["knives"],
+ wife:["wives"],
+ life:["lives"],
+ shelf:["shelves"],
+ half:["halves"],
+ calf:["calves"],
+ loaf:["loaves"],
+ thief:["thieves"],
+ potato:["potatoes"],
+ tomato:["tomatoes"],
+ hero:["heroes"],
+ echo:["echoes"],
+ mango:["mangoes","mangos"],
+ cactus:["cactuses","cacti"],
+ octopus:["octopuses","octopi"],
+ quiz:["quizzes"],
+ scarf:["scarves","scarfs"],
+ roof:["roofs"],
+ chief:["chiefs"],
+ belief:["beliefs"],
+ proof:["proofs"],
+ photo:["photos"],
+ piano:["pianos"],
+ video:["videos"],
+ radio:["radios"],
+ studio:["studios"],
+ memo:["memos"],
+ volcano:["volcanoes","volcanos"],
+ tomato:["tomatoes"],
+ matrix:["matrices","matrixes"],
+ index:["indexes","indices"]
+};
+
+function getPlurals(word){
+ if(irregular[word]) return irregular[word];
+
+ if(word.endsWith("y")){
+  const before=word[word.length-2];
+  if(!"aeiou".includes(before)) return [word.slice(0,-1)+"ies"];
+  return [word+"s"];
+ }
+
+ if(
+  word.endsWith("s") ||
+  word.endsWith("x") ||
+  word.endsWith("z") ||
+  word.endsWith("ch") ||
+  word.endsWith("sh")
+ ){
+  return [word+"es"];
+ }
+
+ return [word+"s"];
+}
+
+let currentWord="";
+let accepted=[];
+let lives=2;
+let score=0;
+let time=30;
+let locked=true;
 let timerInterval;
-let locked = true;
-let voice = null;
+let lastWord="";
+let voice=null;
 
-const answerInput = document.getElementById("answer");
-const message = document.getElementById("message");
+const answer=document.getElementById("answer");
+const message=document.getElementById("message");
 
-function chooseVoice() {
-  if (!("speechSynthesis" in window)) return;
-  const voices = speechSynthesis.getVoices();
-  voice =
-    voices.find(v => v.name.toLowerCase().includes("samantha")) ||
-    voices.find(v => v.name.toLowerCase().includes("ava")) ||
-    voices.find(v => v.name.toLowerCase().includes("jenny")) ||
-    voices.find(v => v.lang === "en-US") ||
-    voices.find(v => v.lang.startsWith("en")) ||
-    null;
+function chooseVoice(){
+ if(!("speechSynthesis" in window)) return;
+ const voices=speechSynthesis.getVoices();
+ voice=
+  voices.find(v=>v.name.toLowerCase().includes("samantha")) ||
+  voices.find(v=>v.name.toLowerCase().includes("ava")) ||
+  voices.find(v=>v.name.toLowerCase().includes("jenny")) ||
+  voices.find(v=>v.lang==="en-US") ||
+  voices.find(v=>v.lang.startsWith("en")) ||
+  null;
 }
 
-if ("speechSynthesis" in window) {
-  chooseVoice();
-  speechSynthesis.onvoiceschanged = chooseVoice;
+if("speechSynthesis" in window){
+ chooseVoice();
+ speechSynthesis.onvoiceschanged=chooseVoice;
 }
 
-function playWord() {
-  if (!currentWord || !("speechSynthesis" in window)) return;
+function speakWord(){
+ if(!currentWord || !("speechSynthesis" in window)) return;
+ speechSynthesis.cancel();
 
-  speechSynthesis.cancel();
-
-  const speech = new SpeechSynthesisUtterance(currentWord[0]);
-  if (voice) speech.voice = voice;
-
-  speech.rate = 0.88;
-  speech.pitch = 1.35;
-  speech.volume = 1;
-
-  speechSynthesis.speak(speech);
+ const speech=new SpeechSynthesisUtterance(currentWord);
+ if(voice) speech.voice=voice;
+ speech.rate=0.88;
+ speech.pitch=1.35;
+ speech.volume=1;
+ speechSynthesis.speak(speech);
 }
 
-function newRound() {
-  if (lives <= 0) return;
+function newRound(){
+ if(lives<=0) return;
 
-  locked = false;
-  currentWord = nightmareWords[
-    Math.floor(Math.random() * nightmareWords.length)
-  ];
+ locked=false;
+ answer.disabled=false;
 
-  document.getElementById("word").textContent =
-    "Make this word plural!";
+ let choices=wordBank.filter(w=>w!==lastWord);
+ currentWord=choices[Math.floor(Math.random()*choices.length)];
+ lastWord=currentWord;
+ accepted=getPlurals(currentWord);
 
-  answerInput.disabled = false;
-  answerInput.value = currentWord[0];
-  answerInput.focus();
-  answerInput.select();
+ document.getElementById("word").textContent="Make this word plural!";
+ answer.value=currentWord;
+ answer.focus();
+ answer.select();
 
-  message.textContent = "";
-  time = 30;
-  document.getElementById("timer").textContent = time;
+ message.textContent="";
+ time=30;
+ document.getElementById("timer").textContent=time;
 
-  playWord();
+ speakWord();
 
-  clearInterval(timerInterval);
-  timerInterval = setInterval(() => {
-    if (locked) return;
-
-    time--;
-    document.getElementById("timer").textContent = time;
-
-    if (time <= 0) {
-      loseLife("TIME'S UP!");
-    }
-  }, 1000);
+ clearInterval(timerInterval);
+ timerInterval=setInterval(()=>{
+  if(locked) return;
+  time--;
+  document.getElementById("timer").textContent=time;
+  if(time<=0) loseLife("TIME'S UP!");
+ },1000);
 }
 
-function updateStats() {
-  document.getElementById("lives").textContent = lives;
-  document.getElementById("score").textContent = score;
+function updateStats(){
+ document.getElementById("lives").textContent=lives;
+ document.getElementById("score").textContent=score;
 }
 
-function checkAnswer() {
-  if (locked || !currentWord) return;
+function checkAnswer(){
+ if(locked) return;
 
-  const typed = answerInput.value.trim().toLowerCase();
+ const typed=answer.value.trim().toLowerCase();
 
-  if (currentWord[1].includes(typed)) {
-    locked = true;
-    score++;
-    updateStats();
-    message.textContent = "CORRECT!";
-    message.style.color = "#55ff55";
-
-    clearInterval(timerInterval);
-    setTimeout(newRound, 700);
-  } else {
-    loseLife("WRONG!");
-  }
-}
-
-function loseLife(reason) {
-  if (locked) return;
-
-  locked = true;
-  lives--;
+ if(accepted.includes(typed)){
+  locked=true;
+  score++;
   updateStats();
-
+  message.textContent="CORRECT!";
+  message.style.color="#55ff55";
   clearInterval(timerInterval);
-  answerInput.disabled = true;
-
-  message.textContent = reason;
-  message.style.color = "#ff3434";
-
-  if (lives <= 0) {
-    setTimeout(gameOver, 700);
-  } else {
-    setTimeout(newRound, 1200);
-  }
+  setTimeout(newRound,700);
+ }else{
+  loseLife("WRONG!");
+ }
 }
 
-function gameOver() {
-  locked = true;
-  clearInterval(timerInterval);
+function loseLife(reason){
+ if(locked) return;
 
-  if ("speechSynthesis" in window) {
-    speechSynthesis.cancel();
-  }
+ locked=true;
+ lives--;
+ updateStats();
+ clearInterval(timerInterval);
+ answer.disabled=true;
 
-  document.getElementById("gameOver").style.display = "flex";
+ message.textContent=reason;
+ message.style.color="#ff3434";
 
-  setTimeout(() => {
-    document.getElementById("ded").style.display = "block";
-  }, 1500);
-
-  setTimeout(() => {
-    document.getElementById("restart").style.display = "inline-block";
-  }, 3500);
+ if(lives<=0){
+  setTimeout(gameOver,700);
+ }else{
+  setTimeout(newRound,1200);
+ }
 }
 
-function startGame() {
-  document.getElementById("intro").style.display = "none";
-  document.getElementById("goodLuck").style.display = "none";
-  document.getElementById("gameOver").style.display = "none";
-  document.getElementById("ded").style.display = "none";
-  document.getElementById("restart").style.display = "none";
+function gameOver(){
+ locked=true;
+ clearInterval(timerInterval);
+ if("speechSynthesis" in window) speechSynthesis.cancel();
 
-  lives = 2;
-  score = 0;
-  time = 30;
-  updateStats();
+ document.getElementById("gameOver").style.display="flex";
 
-  answerInput.disabled = false;
-  newRound();
+ setTimeout(()=>{
+  document.getElementById("ded").style.display="block";
+ },1500);
+
+ setTimeout(()=>{
+  document.getElementById("restart").style.display="inline-block";
+ },3500);
 }
 
-document.getElementById("submit").addEventListener("click", checkAnswer);
-document.getElementById("repeat").addEventListener("click", playWord);
+function startGame(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("goodLuck").style.display="none";
+ document.getElementById("gameOver").style.display="none";
+ document.getElementById("ded").style.display="none";
+ document.getElementById("restart").style.display="none";
 
-answerInput.addEventListener("keydown", event => {
-  if (event.key === "Enter") checkAnswer();
+ lives=2;
+ score=0;
+ lastWord="";
+ time=30;
+ updateStats();
+ answer.disabled=false;
+ newRound();
+}
+
+document.getElementById("submit").onclick=checkAnswer;
+document.getElementById("repeat").onclick=speakWord;
+document.getElementById("restart").onclick=startGame;
+
+answer.addEventListener("keydown",e=>{
+ if(e.key==="Enter") checkAnswer();
 });
 
-document.getElementById("restart").addEventListener("click", startGame);
+setTimeout(()=>{
+ document.getElementById("intro").style.display="none";
+ document.getElementById("goodLuck").style.display="flex";
+},5000);
 
-setTimeout(() => {
-  document.getElementById("intro").style.display = "none";
-  document.getElementById("goodLuck").style.display = "flex";
-}, 5000);
-
-setTimeout(() => {
-  document.getElementById("goodLuck").style.display = "none";
-  startGame();
-}, 7000);
+setTimeout(()=>{
+ document.getElementById("goodLuck").style.display="none";
+ startGame();
+},7000);
 </script>
 </body>
 </html>
