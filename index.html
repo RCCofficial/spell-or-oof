@@ -9,30 +9,7 @@
 *{box-sizing:border-box}
 body{
  margin:0;background:#101010;color:white;
- font-family:Arial,sans-serif;text-align:center
-}
-#intro,#goodLuck,#gameOver{
- position:fixed;inset:0;z-index:5;
- display:flex;flex-direction:column;
- align-items:center;justify-content:center
-}
-#intro{
- background:linear-gradient(120deg,red,orange,yellow,green,blue,purple);
- background-size:300% 300%;
- animation:rainbow 3s infinite alternate
-}
-@keyframes rainbow{
- from{background-position:0% 50%}
- to{background-position:100% 50%}
-}
-#intro h1{font-size:42px}
-#goodLuck,#gameOver{background:black;display:none}
-#goodLuck{color:#A40000;font-size:42px;font-weight:bold}
-#gameOver h1{font-size:65px;margin:0}
-#gameOver p{font-size:22px}
-#restart{
- display:none;background:#4e9bff;color:white;
- padding:14px 30px;font-size:20px
+ font-family:Arial,sans-serif;text-align:center;
 }
 #game{padding:25px 12px}
 h1{margin-bottom:10px}
@@ -41,7 +18,7 @@ h1{margin-bottom:10px}
  display:flex;justify-content:center;
  gap:18px;flex-wrap:wrap;margin:25px 0;font-size:19px
 }
-#word{font-size:25px;margin:25px 0}
+#word{font-size:25px;margin:30px 0}
 input{
  width:90%;max-width:400px;padding:15px;
  font-size:22px;border:2px solid #555;
@@ -55,21 +32,24 @@ button{
 #submit{background:#ff3434;color:white}
 #repeat{background:#444;color:white}
 #message{min-height:30px;font-size:19px;margin-top:10px}
+#gameOver{
+ position:fixed;inset:0;background:black;
+ display:none;flex-direction:column;
+ align-items:center;justify-content:center;
+}
+#gameOver h1{font-size:65px;margin:0}
+#gameOver p{font-size:22px}
+#restart{
+ display:none;background:#4e9bff;color:white;
+ padding:14px 30px;font-size:20px
+}
 </style>
 </head>
 <body>
 
-<div id="intro">
- <h1>Welcome!</h1>
- <h2>Here Will Be Easy Words..</h2>
- <h2>Right?</h2>
-</div>
-
-<div id="goodLuck">Good Luck</div>
-
 <div id="game">
  <h1>SPELL OR OOF</h1>
- <div id="mode">NIGHTMARE ONLY</div>
+ <div id="mode">SPELL THE PLURAL!</div>
 
  <div id="stats">
   <div>❤️ Lives: <span id="lives">2</span></div>
@@ -87,7 +67,6 @@ button{
   <button id="submit">SUBMIT</button>
   <button id="repeat">REPEAT WORD</button>
  </div>
-
  <div id="message"></div>
 </div>
 
@@ -98,94 +77,71 @@ button{
 </div>
 
 <script>
-const roots = `
+const wordBank = `
 apple banana orange grape peach pear plum lemon melon berry cherry mango coconut carrot potato tomato onion pepper bean pea corn cucumber pumpkin cabbage lettuce celery broccoli radish turnip beet mushroom
-cat dog rabbit hamster kitten puppy horse donkey cow goat sheep pig chicken duck goose turkey bird eagle owl parrot penguin shark whale dolphin turtle frog lizard snake insect spider ant bee butterfly beetle worm snail crab lobster fish
-book pencil pen marker crayon eraser ruler notebook folder sticker card letter envelope stamp box bag backpack basket bottle cup plate bowl spoon fork knife napkin towel blanket pillow sheet mattress chair table desk couch sofa shelf drawer cabinet door window wall roof floor ceiling carpet lamp clock mirror picture frame
-house home apartment cabin barn shed garage garden yard farm school classroom library office store shop market bakery hospital museum theater church park playground beach forest desert mountain valley river lake ocean island bridge road street sidewalk path trail tunnel station airport harbor castle tower palace hotel restaurant kitchen bedroom bathroom hallway attic basement porch balcony fence gate
-teacher student doctor nurse farmer baker cook artist painter singer dancer actor writer reader player runner swimmer coach friend neighbor parent mother father brother sister child baby person family team group class club crowd audience band orchestra choir army village city town country state planet star moon sun cloud storm rainbow flame shadow voice song dance game toy doll ball bat glove helmet shoe sock shirt dress skirt coat jacket sweater hat cap scarf belt button pocket zipper ring necklace bracelet watch
+cat dog rabbit hamster kitten puppy horse donkey cow goat sheep pig chicken duck goose turkey bird eagle owl parrot penguin shark whale dolphin turtle frog lizard snake spider ant bee butterfly beetle worm snail crab lobster fish
+book pencil pen marker crayon eraser ruler notebook folder sticker card letter envelope stamp box bag backpack basket bottle cup plate bowl spoon fork knife napkin towel blanket pillow sheet chair table desk couch sofa shelf drawer cabinet door window wall roof floor ceiling carpet lamp clock mirror picture frame
+house home apartment cabin barn shed garage garden yard farm school classroom library office store shop market bakery hospital museum theater park playground beach forest desert mountain valley river lake ocean island bridge road street sidewalk path trail tunnel station airport harbor castle tower palace hotel restaurant kitchen bedroom bathroom hallway attic basement porch balcony fence gate
+teacher student doctor nurse farmer baker cook artist painter singer dancer actor writer reader player runner swimmer coach friend neighbor parent mother father brother sister child baby person family team group class club crowd audience band orchestra choir
 tree flower plant leaf branch root seed bush vine rose tulip daisy sunflower cactus fern pine oak maple willow palm fruit vegetable
-computer tablet phone camera radio television screen keyboard mouse monitor printer speaker cable battery charger robot machine engine wheel tire car truck bus train bicycle scooter motorcycle airplane helicopter boat ship submarine rocket tractor wagon cart
+computer tablet phone camera radio television screen keyboard mouse monitor printer speaker cable battery charger robot machine engine wheel tire car truck bus train bicycle scooter motorcycle airplane helicopter boat ship tractor wagon cart
 hammer nail screw wrench drill saw shovel rake hoe bucket hose brush broom mop sponge comb toothbrush jar can pan pot kettle oven stove fridge freezer sink faucet shower bathtub toilet
-cake cookie pie muffin pancake waffle sandwich pizza burger taco noodle soup salad egg sausage cracker candy doughnut donut pretzel
-blouse boot uniform costume mask cape badge sleeve collar puzzle riddle question answer story poem chapter page word sentence paragraph number symbol shape circle square triangle rectangle line point angle pattern color idea plan dream wish secret clue treasure prize medal trophy ribbon balloon kite flag banner sign poster map globe compass calendar diary journal magazine newspaper comic photograph painting drawing sculpture model block brick dollhouse marble yo-yo frisbee skateboard
-candle match lantern flashlight torch bulb switch plug socket cord wire pipe chain rope string thread needle pin hook latch lock key cupcake
-apple basket bucket button candle castle cherry city class cloud coach cookie country cousin crown dance desk dish doctor donkey dress drum
-eagle ear elbow engine eye face factory fairy feather field finger firefly flag floor flute forest fork fountain fox friend frog garden ghost gift girl glove goat goldfish goose grape grass green house hill horse hotel housekeeper ice icecream insect island jacket jewel journey judge jungle kangaroo kettle king kitten knee ladder lady lake lamb lamp leaf leg lemon lesson library lighthouse lion lizard lock lunch machine magician mailbox map marble market mask meadow medal medicine memory menu mitten monkey moon morning mother mountain movie museum music box
-napkin necklace nest newspaper night noodle nose notebook nurse ocean onion orange orchard oven owl package page paint painter palace panda paper parrot party passenger pasta path peach pear pencil penguin penny pepper person pet photograph piano picnic picture pig pillow pilot pineapple pirate planet plant plate playground plumber pocket poem police pony pool popcorn poster potato present prince princess prize puppy puzzle queen quilt rabbit race radio rainbow raincoat ranch rat recipe restaurant ring river road robot rocket rose rug ruler sail sailor salad sandwich school science scissors screen sea shell ship shirt shoe shop shoulder shovel shower sidewalk signal singer sister skateboard skirt sky slipper snowman soccer sock soldier song spaceship spider spoon spring square squirrel stage star station statue stone storm story strawberry student suitcase summer sun sunflower supermarket sweater swing table tablet teacher team teddy bear telephone television tent theater thief thumb ticket tiger toilet tomato tooth toothpaste towel toy train tree triangle truck turtle umbrella uncle uniform valley vase vegetable vehicle village violin visitor volcano wagon waiter wallet wall watch waterfall watermelon wedding whale wheel whistle window winter witch wolf woman wood worker world writer xylophone yard zebra zipper zoo
-`.trim().split(/\s+/);
+cake cookie pie muffin pancake waffle sandwich pizza burger taco noodle soup salad egg sausage cracker candy doughnut pretzel
+blouse boot uniform costume mask cape badge sleeve collar puzzle riddle question answer story poem chapter page word sentence paragraph number symbol shape circle square triangle rectangle line point angle pattern color idea plan dream wish secret clue treasure prize medal trophy ribbon balloon kite flag banner sign poster map globe compass calendar diary journal magazine newspaper comic photograph painting drawing sculpture model block brick marble
+candle lantern flashlight bulb switch plug socket cord wire pipe chain rope string thread needle pin hook latch lock key cupcake
+eagle ear elbow eye face fairy feather field finger firefly floor flute fox fountain grass hill horse ice insect island jacket jewel journey jungle kangaroo king knee ladder lady lamb lake lamp leg lesson lion lunch magician mailbox meadow memory menu mitten monkey moon morning nest night nose ocean orchard package paint panda paper party passenger path penny pet piano picnic pilot pineapple pirate planet pool popcorn present prince princess queen quilt race raincoat ranch rat recipe ring road robot rocket rose rug sail sailor sea shell shoulder signal sky slipper snowman soccer soldier song spring squirrel stage star station statue stone storm strawberry student suitcase summer sun swing table teddy telephone tent thief thumb ticket tiger toothpaste toy train triangle umbrella uncle valley vase vehicle village violin visitor volcano wagon waiter wallet waterfall watermelon whale wheel whistle winter wolf woman wood worker yard zebra zoo
+shirt shoe sock dress skirt coat jacket sweater hat cap scarf belt button pocket zipper ring necklace bracelet watch glove boot
+doll ball bat glove helmet shoe sock shirt dress skirt coat jacket sweater hat cap scarf belt button pocket zipper ring necklace bracelet watch
+doghouse birdhouse clubhouse treehouse playhouse lighthouse farmhouse greenhouse
+rain snow wind cloud sunshine thunder lightning rainbow puddle snowflake raindrop storm breeze
+breakfast lunch dinner snack cereal toast bread butter cheese milk juice water tea cocoa rice pasta potato pancake waffle
+family cousin aunt uncle grandparent grandfather grandmother sister brother son daughter friend neighbor visitor guest captain helper leader
+finger toe hand arm foot leg knee elbow shoulder head hair eye ear nose mouth tooth tongue cheek chin neck
+school bus schoolbag homework spelling reading writing math science history art music recess lunchroom playground
+clock calendar birthday holiday weekend Monday Tuesday Wednesday Thursday Friday Saturday Sunday morning afternoon evening
+tiger lion bear deer fox wolf monkey elephant giraffe zebra camel panda koala seal otter beaver squirrel raccoon skunk hedgehog
+farmhouse chicken coop pigpen stable pasture hay bale tractor plow barnyard
+basketball baseball football soccer tennis golf hockey volleyball badminton race track
+`;
 
-// Ensure the bank contains exactly 500 different roots.
-const wordBank = [...new Set(roots)].slice(0,500);
+const roots=[...new Set(wordBank.trim().split(/\s+/))].slice(0,500);
 
-const irregular = {
- child:["children"],
- person:["people"],
- man:["men"],
- woman:["women"],
- tooth:["teeth"],
- foot:["feet"],
- goose:["geese"],
- mouse:["mice"],
- ox:["oxen"],
- sheep:["sheep"],
- fish:["fish"],
- deer:["deer"],
- leaf:["leaves"],
- wolf:["wolves"],
- knife:["knives"],
- wife:["wives"],
- life:["lives"],
- shelf:["shelves"],
- half:["halves"],
- calf:["calves"],
- loaf:["loaves"],
- thief:["thieves"],
- potato:["potatoes"],
- tomato:["tomatoes"],
- hero:["heroes"],
- echo:["echoes"],
- mango:["mangoes","mangos"],
- cactus:["cactuses","cacti"],
- octopus:["octopuses","octopi"],
- quiz:["quizzes"],
- scarf:["scarves","scarfs"],
- roof:["roofs"],
- chief:["chiefs"],
- belief:["beliefs"],
- proof:["proofs"],
- photo:["photos"],
- piano:["pianos"],
- video:["videos"],
- radio:["radios"],
- studio:["studios"],
- memo:["memos"],
- volcano:["volcanoes","volcanos"],
- tomato:["tomatoes"],
- matrix:["matrices","matrixes"],
- index:["indexes","indices"]
+const irregular={
+ child:["children"],person:["people"],man:["men"],woman:["women"],
+ tooth:["teeth"],foot:["feet"],goose:["geese"],mouse:["mice"],
+ ox:["oxen"],sheep:["sheep"],fish:["fish"],deer:["deer"],
+ leaf:["leaves"],wolf:["wolves"],knife:["knives"],wife:["wives"],
+ life:["lives"],shelf:["shelves"],half:["halves"],calf:["calves"],
+ loaf:["loaves"],thief:["thieves"],child:["children"],
+ potato:["potatoes"],tomato:["tomatoes"],hero:["heroes"],
+ bus:["buses"],box:["boxes"],fox:["foxes"],brush:["brushes"],
+ dish:["dishes"],watch:["watches"],church:["churches"],
+ class:["classes"],glass:["glasses"],dress:["dresses"],
+ baby:["babies"],city:["cities"],cherry:["cherries"],
+ berry:["berries"],puppy:["puppies"],candy:["candies"],
+ family:["families"],story:["stories"],lady:["ladies"],
+ party:["parties"],butterfly:["butterflies"],
+ toy:["toys"],boy:["boys"],key:["keys"],day:["days"],
+ monkey:["monkeys"],donkey:["donkeys"],turkey:["turkeys"],
+ piano:["pianos"],photo:["photos"],video:["videos"],
+ radio:["radios"],roof:["roofs"],chief:["chiefs"],
+ belief:["beliefs"],proof:["proofs"],scarf:["scarves","scarfs"],
+ cactus:["cactuses","cacti"],octopus:["octopuses","octopi"]
 };
 
 function getPlurals(word){
- if(irregular[word]) return irregular[word];
-
+ if(irregular[word])return irregular[word];
  if(word.endsWith("y")){
   const before=word[word.length-2];
-  if(!"aeiou".includes(before)) return [word.slice(0,-1)+"ies"];
-  return [word+"s"];
+  if(!"aeiou".includes(before))return[word.slice(0,-1)+"ies"];
+  return[word+"s"];
  }
-
  if(
-  word.endsWith("s") ||
-  word.endsWith("x") ||
-  word.endsWith("z") ||
-  word.endsWith("ch") ||
+  word.endsWith("s")||word.endsWith("x")||
+  word.endsWith("z")||word.endsWith("ch")||
   word.endsWith("sh")
- ){
-  return [word+"es"];
- }
-
- return [word+"s"];
+ )return[word+"es"];
+ return[word+"s"];
 }
 
 let currentWord="";
@@ -202,15 +158,14 @@ const answer=document.getElementById("answer");
 const message=document.getElementById("message");
 
 function chooseVoice(){
- if(!("speechSynthesis" in window)) return;
+ if(!("speechSynthesis" in window))return;
  const voices=speechSynthesis.getVoices();
  voice=
-  voices.find(v=>v.name.toLowerCase().includes("samantha")) ||
-  voices.find(v=>v.name.toLowerCase().includes("ava")) ||
-  voices.find(v=>v.name.toLowerCase().includes("jenny")) ||
-  voices.find(v=>v.lang==="en-US") ||
-  voices.find(v=>v.lang.startsWith("en")) ||
-  null;
+  voices.find(v=>v.name.toLowerCase().includes("samantha"))||
+  voices.find(v=>v.name.toLowerCase().includes("ava"))||
+  voices.find(v=>v.name.toLowerCase().includes("jenny"))||
+  voices.find(v=>v.lang==="en-US")||
+  voices.find(v=>v.lang.startsWith("en"))||null;
 }
 
 if("speechSynthesis" in window){
@@ -219,11 +174,10 @@ if("speechSynthesis" in window){
 }
 
 function speakWord(){
- if(!currentWord || !("speechSynthesis" in window)) return;
+ if(!currentWord||!("speechSynthesis" in window))return;
  speechSynthesis.cancel();
-
  const speech=new SpeechSynthesisUtterance(currentWord);
- if(voice) speech.voice=voice;
+ if(voice)speech.voice=voice;
  speech.rate=0.88;
  speech.pitch=1.35;
  speech.volume=1;
@@ -231,12 +185,11 @@ function speakWord(){
 }
 
 function newRound(){
- if(lives<=0) return;
-
+ if(lives<=0)return;
  locked=false;
  answer.disabled=false;
 
- let choices=wordBank.filter(w=>w!==lastWord);
+ let choices=roots.filter(w=>w!==lastWord);
  currentWord=choices[Math.floor(Math.random()*choices.length)];
  lastWord=currentWord;
  accepted=getPlurals(currentWord);
@@ -249,15 +202,14 @@ function newRound(){
  message.textContent="";
  time=30;
  document.getElementById("timer").textContent=time;
-
  speakWord();
 
  clearInterval(timerInterval);
  timerInterval=setInterval(()=>{
-  if(locked) return;
+  if(locked)return;
   time--;
   document.getElementById("timer").textContent=time;
-  if(time<=0) loseLife("TIME'S UP!");
+  if(time<=0)loseLife("TIME'S UP!");
  },1000);
 }
 
@@ -267,8 +219,7 @@ function updateStats(){
 }
 
 function checkAnswer(){
- if(locked) return;
-
+ if(locked)return;
  const typed=answer.value.trim().toLowerCase();
 
  if(accepted.includes(typed)){
@@ -285,28 +236,23 @@ function checkAnswer(){
 }
 
 function loseLife(reason){
- if(locked) return;
-
+ if(locked)return;
  locked=true;
  lives--;
  updateStats();
  clearInterval(timerInterval);
  answer.disabled=true;
-
  message.textContent=reason;
  message.style.color="#ff3434";
 
- if(lives<=0){
-  setTimeout(gameOver,700);
- }else{
-  setTimeout(newRound,1200);
- }
+ if(lives<=0)setTimeout(gameOver,700);
+ else setTimeout(newRound,1200);
 }
 
 function gameOver(){
  locked=true;
  clearInterval(timerInterval);
- if("speechSynthesis" in window) speechSynthesis.cancel();
+ if("speechSynthesis" in window)speechSynthesis.cancel();
 
  document.getElementById("gameOver").style.display="flex";
 
@@ -320,8 +266,6 @@ function gameOver(){
 }
 
 function startGame(){
- document.getElementById("intro").style.display="none";
- document.getElementById("goodLuck").style.display="none";
  document.getElementById("gameOver").style.display="none";
  document.getElementById("ded").style.display="none";
  document.getElementById("restart").style.display="none";
@@ -340,18 +284,11 @@ document.getElementById("repeat").onclick=speakWord;
 document.getElementById("restart").onclick=startGame;
 
 answer.addEventListener("keydown",e=>{
- if(e.key==="Enter") checkAnswer();
+ if(e.key==="Enter")checkAnswer();
 });
 
-setTimeout(()=>{
- document.getElementById("intro").style.display="none";
- document.getElementById("goodLuck").style.display="flex";
-},5000);
-
-setTimeout(()=>{
- document.getElementById("goodLuck").style.display="none";
- startGame();
-},7000);
+// Start immediately. No intro screens!
+startGame();
 </script>
 </body>
 </html>
