@@ -3,110 +3,67 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPELL OR OOF</title>
-
 <style>
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: #101522;
   color: white;
   font-family: Arial, sans-serif;
   text-align: center;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
-
 #game {
   width: 92%;
   max-width: 500px;
   padding: 25px 18px;
   background: #1c263a;
   border-radius: 22px;
-  box-shadow: 0 8px 30px #0006;
 }
-
-h1 {
-  font-size: 36px;
-  margin: 5px 0 25px;
-  color: #4e9bff;
-}
-
+h1 { color: #4e9bff; font-size: 36px; }
 #stats {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 25px;
   font-weight: bold;
-  font-size: 17px;
 }
-
-#level { color: #4e9bff; margin-bottom: 15px; }
-
-#instruction {
-  font-size: 19px;
-  color: #c6d2e5;
-  margin-bottom: 15px;
-}
-
-#timer {
-  font-size: 32px;
-  font-weight: bold;
-  color: #4e9bff;
-  margin: 15px;
-}
-
-input {
+#level { color: #4e9bff; margin: 20px; }
+#instruction { color: #c6d2e5; }
+#timer { color: #4e9bff; font-size: 32px; margin: 18px; }
+#answer {
   width: 100%;
   padding: 16px;
-  font-size: 20px;
+  font-size: 24px;
   border: 2px solid #4e9bff;
   border-radius: 12px;
-  outline: none;
   background: #101522;
   color: white;
   text-align: center;
+  outline: none;
 }
-
 button {
-  border: none;
+  border: 0;
   border-radius: 12px;
   padding: 14px 20px;
   font-size: 17px;
   font-weight: bold;
-  cursor: pointer;
   margin: 8px 4px;
+  cursor: pointer;
 }
-
 #submitBtn {
+  width: 100%;
   background: #4e9bff;
   color: white;
-  width: 100%;
   margin-top: 14px;
 }
+#repeatBtn { background: #344765; color: white; }
+#message { min-height: 28px; margin-top: 18px; font-weight: bold; }
+.small { color: #8fa1bb; font-size: 13px; margin-top: 20px; }
 
-#repeatBtn {
-  background: #344765;
-  color: white;
-}
-
-#message {
-  min-height: 28px;
-  margin-top: 18px;
-  font-size: 17px;
-  font-weight: bold;
-}
-
-.small {
-  color: #8fa1bb;
-  font-size: 13px;
-  margin-top: 20px;
-}
-
-/* INTRO */
 #intro {
   position: fixed;
   inset: 0;
@@ -114,29 +71,20 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-direction: column;
-  text-align: center;
   padding: 25px;
-  background: linear-gradient(
-    45deg,
-    red, orange, yellow, lime, cyan, blue, violet
-  );
+  background: linear-gradient(45deg,red,orange,yellow,lime,cyan,blue,violet);
   background-size: 400% 400%;
   animation: rainbow 5s linear infinite;
 }
-
 @keyframes rainbow {
   0% { background-position: 0% 50%; }
   100% { background-position: 100% 50%; }
 }
-
 #introText {
   font-size: 35px;
   font-weight: 1000;
-  color: white;
   text-shadow: 3px 3px 5px black;
 }
-
 #goodLuck {
   display: none;
   position: fixed;
@@ -149,8 +97,6 @@ button {
   font-size: 48px;
   font-weight: 1000;
 }
-
-/* GAME OVER */
 #gameOver {
   display: none;
   position: fixed;
@@ -161,17 +107,8 @@ button {
   align-items: center;
   flex-direction: column;
 }
-
-#oof {
-  font-size: 75px;
-  font-weight: 1000;
-}
-
-#ded {
-  font-size: 24px;
-  margin-top: 20px;
-}
-
+#oof { font-size: 75px; font-weight: 1000; }
+#ded { font-size: 24px; margin-top: 20px; }
 #restartBtn {
   display: none;
   background: #4e9bff;
@@ -181,37 +118,20 @@ button {
 }
 </style>
 </head>
-
 <body>
 
 <div id="game">
   <h1>SPELL OR OOF</h1>
-
   <div id="stats">
     <span>⭐ Score: <span id="score">0</span></span>
     <span>❤️ Lives: <span id="lives">2</span></span>
   </div>
-
   <div id="level">LEVEL 1</div>
-
-  <div id="instruction">
-    Listen to the word. Spell its plural!
-  </div>
-
+  <div id="instruction">Listen to the word. Edit it into its plural!</div>
   <div id="timer">30</div>
-
-  <input
-    id="answer"
-    type="text"
-    placeholder="Type the plural..."
-    autocomplete="off"
-    autocapitalize="none"
-    disabled
-  >
-
+  <input id="answer" type="text" autocomplete="off" autocapitalize="none" disabled>
   <button id="submitBtn" onclick="checkAnswer()">SUBMIT</button>
   <button id="repeatBtn" onclick="playWord()">🔊 REPEAT WORD</button>
-
   <div id="message"></div>
   <div class="small">Two mistakes and you're OOF.</div>
 </div>
@@ -235,94 +155,67 @@ button {
 <script>
 const wordLevels = [
   [
-    ["cat", ["cats"]],
-    ["dog", ["dogs"]],
-    ["book", ["books"]],
-    ["apple", ["apples"]],
-    ["car", ["cars"]],
-    ["tree", ["trees"]],
-    ["chair", ["chairs"]],
-    ["house", ["houses"]],
-    ["shoe", ["shoes"]],
-    ["bird", ["birds"]]
+    ["cat",["cats"]],["dog",["dogs"]],["book",["books"]],
+    ["apple",["apples"]],["car",["cars"]],["tree",["trees"]],
+    ["chair",["chairs"]],["house",["houses"]],
+    ["shoe",["shoes"]],["bird",["birds"]]
   ],
   [
-    ["box", ["boxes"]],
-    ["bus", ["buses"]],
-    ["baby", ["babies"]],
-    ["city", ["cities"]],
-    ["dish", ["dishes"]],
-    ["brush", ["brushes"]],
-    ["party", ["parties"]],
-    ["family", ["families"]],
-    ["story", ["stories"]],
-    ["watch", ["watches"]]
+    ["box",["boxes"]],["bus",["buses"]],["baby",["babies"]],
+    ["city",["cities"]],["dish",["dishes"]],
+    ["brush",["brushes"]],["party",["parties"]],
+    ["family",["families"]],["story",["stories"]],
+    ["watch",["watches"]]
   ],
   [
-    ["leaf", ["leaves"]],
-    ["wolf", ["wolves"]],
-    ["knife", ["knives"]],
-    ["life", ["lives"]],
-    ["shelf", ["shelves"]],
-    ["potato", ["potatoes"]],
-    ["tomato", ["tomatoes"]],
-    ["hero", ["heroes"]],
-    ["echo", ["echoes"]],
-    ["loaf", ["loaves"]]
+    ["leaf",["leaves"]],["wolf",["wolves"]],
+    ["knife",["knives"]],["life",["lives"]],
+    ["shelf",["shelves"]],["potato",["potatoes"]],
+    ["tomato",["tomatoes"]],["hero",["heroes"]],
+    ["echo",["echoes"]],["loaf",["loaves"]]
   ],
   [
-    ["child", ["children"]],
-    ["person", ["people"]],
-    ["tooth", ["teeth"]],
-    ["foot", ["feet"]],
-    ["mouse", ["mice"]],
-    ["goose", ["geese"]],
-    ["man", ["men"]],
-    ["woman", ["women"]],
-    ["ox", ["oxen"]],
-    ["die", ["dice"]]
+    ["child",["children"]],["person",["people"]],
+    ["tooth",["teeth"]],["foot",["feet"]],
+    ["mouse",["mice"]],["goose",["geese"]],
+    ["man",["men"]],["woman",["women"]],
+    ["ox",["oxen"]],["die",["dice"]]
   ],
   [
-    ["cactus", ["cacti", "cactuses"]],
-    ["fungus", ["fungi", "funguses"]],
-    ["analysis", ["analyses"]],
-    ["crisis", ["crises"]],
-    ["thesis", ["theses"]],
-    ["phenomenon", ["phenomena"]],
-    ["criterion", ["criteria"]],
-    ["datum", ["data"]],
-    ["nucleus", ["nuclei"]],
-    ["radius", ["radii", "radiuses"]]
+    ["cactus",["cacti","cactuses"]],
+    ["fungus",["fungi","funguses"]],
+    ["analysis",["analyses"]],["crisis",["crises"]],
+    ["thesis",["theses"]],["phenomenon",["phenomena"]],
+    ["criterion",["criteria"]],["datum",["data"]],
+    ["nucleus",["nuclei"]],["radius",["radii","radiuses"]]
   ],
   [
-    ["index", ["indices", "indexes"]],
-    ["appendix", ["appendices", "appendixes"]],
-    ["formula", ["formulae", "formulas"]],
-    ["syllabus", ["syllabi", "syllabuses"]],
-    ["bacterium", ["bacteria"]],
-    ["medium", ["media", "mediums"]],
-    ["curriculum", ["curricula", "curriculums"]],
-    ["vertebra", ["vertebrae", "vertebras"]],
-    ["stimulus", ["stimuli"]],
-    ["alumnus", ["alumni"]]
+    ["index",["indices","indexes"]],
+    ["appendix",["appendices","appendixes"]],
+    ["formula",["formulae","formulas"]],
+    ["syllabus",["syllabi","syllabuses"]],
+    ["bacterium",["bacteria"]],["medium",["media","mediums"]],
+    ["curriculum",["curricula","curriculums"]],
+    ["vertebra",["vertebrae","vertebras"]],
+    ["stimulus",["stimuli"]],["alumnus",["alumni"]]
   ],
   [
-    ["phenomenon", ["phenomena"]],
-    ["chrysalis", ["chrysalides", "chrysalises"]],
-    ["omission", ["omissions"]],
-    ["onomatopoeia", ["onomatopoeias"]],
-    ["hypothesis", ["hypotheses"]],
-    ["bureau", ["bureaus", "bureaux"]],
-    ["diagnosis", ["diagnoses"]],
-    ["ox", ["oxen"]],
-    ["larva", ["larvae", "larvas"]],
-    ["criterion", ["criteria"]],
-    ["synthesis", ["syntheses"]],
-    ["matrix", ["matrices", "matrixes"]],
-    ["erratum", ["errata"]],
-    ["appendix", ["appendices", "appendixes"]],
-    ["vortex", ["vortices", "vortexes"]],
-    ["seraph", ["seraphim", "seraphs"]]
+    ["phenomenon",["phenomena"]],
+    ["chrysalis",["chrysalides","chrysalises"]],
+    ["omission",["omissions"]],
+    ["onomatopoeia",["onomatopoeias"]],
+    ["hypothesis",["hypotheses"]],
+    ["bureau",["bureaus","bureaux"]],
+    ["diagnosis",["diagnoses"]],
+    ["ox",["oxen"]],
+    ["larva",["larvae","larvas"]],
+    ["criterion",["criteria"]],
+    ["synthesis",["syntheses"]],
+    ["matrix",["matrices","matrixes"]],
+    ["erratum",["errata"]],
+    ["appendix",["appendices","appendixes"]],
+    ["vortex",["vortices","vortexes"]],
+    ["seraph",["seraphim","seraphs"]]
   ]
 ];
 
@@ -334,66 +227,29 @@ let timer = null;
 let locked = true;
 let selectedVoice = null;
 
-const scoreText = document.getElementById("score");
-const livesText = document.getElementById("lives");
-const timerText = document.getElementById("timer");
 const answerInput = document.getElementById("answer");
 const message = document.getElementById("message");
-const levelText = document.getElementById("level");
 
-/* NARRATOR VOICE */
 function chooseVoice() {
   const voices = speechSynthesis.getVoices();
-
-  const englishVoices = voices.filter(v =>
+  const english = voices.filter(v =>
     v.lang && v.lang.toLowerCase().startsWith("en")
   );
 
-  const preferred = [
-    "Samantha",
-    "Ava",
-    "Jenny",
-    "Aria",
-    "Google US English"
-  ];
-
-  selectedVoice = null;
-
-  for (const name of preferred) {
-    const found = englishVoices.find(v =>
-      v.name.toLowerCase().includes(name.toLowerCase())
-    );
-
-    if (found) {
-      selectedVoice = found;
-      break;
-    }
-  }
-
-  if (!selectedVoice) {
-    selectedVoice =
-      englishVoices.find(v => v.lang.toLowerCase() === "en-us") ||
-      englishVoices[0] ||
-      null;
-  }
+  selectedVoice =
+    english.find(v => v.lang.toLowerCase() === "en-us") ||
+    english[0] || null;
 }
-
 chooseVoice();
-
-if ("onvoiceschanged" in speechSynthesis) {
-  speechSynthesis.onvoiceschanged = chooseVoice;
-}
+speechSynthesis.onvoiceschanged = chooseVoice;
 
 function playWord() {
   if (!currentWord || locked) return;
 
   speechSynthesis.cancel();
-
   const speech = new SpeechSynthesisUtterance(currentWord[0]);
 
-  if (selectedVoice) {
-    speech.voice = selectedVoice;
-  }
+  if (selectedVoice) speech.voice = selectedVoice;
 
   speech.lang = "en-US";
   speech.rate = 0.82;
@@ -409,28 +265,32 @@ function getLevel() {
 
 function newRound() {
   if (locked) return;
-
   clearInterval(timer);
 
   const level = getLevel();
-  levelText.textContent = "LEVEL " + (level + 1);
+  document.getElementById("level").textContent =
+    "LEVEL " + (level + 1);
 
   const words = wordLevels[level];
   currentWord = words[Math.floor(Math.random() * words.length)];
 
-  answerInput.value = "";
+  // Put the root word in the box so the player edits it.
+  answerInput.value = currentWord[0];
   answerInput.disabled = false;
   answerInput.focus();
 
+  // Highlight the word so it is easy to edit.
+  answerInput.select();
+
   message.textContent = "";
   timeLeft = 30;
-  timerText.textContent = timeLeft;
+  document.getElementById("timer").textContent = timeLeft;
 
   playWord();
 
   timer = setInterval(() => {
     timeLeft--;
-    timerText.textContent = timeLeft;
+    document.getElementById("timer").textContent = timeLeft;
 
     if (timeLeft <= 0) {
       clearInterval(timer);
@@ -451,17 +311,15 @@ function checkAnswer() {
   const typed = normalize(answerInput.value);
   if (!typed) return;
 
-  const acceptedAnswers = currentWord[1].map(normalize);
+  const accepted = currentWord[1].map(normalize);
 
-  if (acceptedAnswers.includes(typed)) {
+  if (accepted.includes(typed)) {
     clearInterval(timer);
-
     score++;
-    scoreText.textContent = score;
+    document.getElementById("score").textContent = score;
 
     message.style.color = "#57e69a";
     message.textContent = "CORRECT!";
-
     answerInput.disabled = true;
 
     setTimeout(newRound, 700);
@@ -474,10 +332,8 @@ function makeMistake(reason) {
   if (locked) return;
 
   clearInterval(timer);
-
   lives--;
-  livesText.textContent = lives;
-
+  document.getElementById("lives").textContent = lives;
   answerInput.disabled = true;
 
   if (lives <= 0) {
@@ -487,7 +343,6 @@ function makeMistake(reason) {
 
   message.style.color = "#ff6b6b";
   message.textContent = reason + " Try the next one!";
-
   setTimeout(newRound, 1200);
 }
 
@@ -515,9 +370,8 @@ function restartGame() {
   timeLeft = 30;
   locked = false;
 
-  scoreText.textContent = score;
-  livesText.textContent = lives;
-
+  document.getElementById("score").textContent = score;
+  document.getElementById("lives").textContent = lives;
   document.getElementById("gameOver").style.display = "none";
   document.getElementById("restartBtn").style.display = "none";
 
@@ -525,12 +379,10 @@ function restartGame() {
 }
 
 answerInput.addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    checkAnswer();
-  }
+  if (event.key === "Enter") checkAnswer();
 });
 
-/* INTRO SEQUENCE */
+// Intro sequence
 setTimeout(() => {
   document.getElementById("intro").style.display = "none";
   document.getElementById("goodLuck").style.display = "flex";
@@ -541,7 +393,6 @@ setTimeout(() => {
   locked = false;
   newRound();
 }, 7000);
-
 </script>
 </body>
 </html>
