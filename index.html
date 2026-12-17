@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPELL OR OOF</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #11111c;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#game {
+  width: 92%;
+  max-width: 480px;
+  padding: 25px;
+  background: #202033;
+  border-radius: 22px;
+  box-shadow: 0 0 30px #0008;
+}
+
+h1 {
+  color: #b58cff;
+  font-size: 36px;
+  margin-top: 5px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.stat {
+  background: #303049;
+  padding: 10px;
+  border-radius: 12px;
+  min-width: 75px;
+}
+
+.stat b {
+  display: block;
+  font-size: 22px;
+  margin-top: 5px;
+}
+
+#timer {
+  color: #ffcc55;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #777;
+  border-radius: 12px;
+  background: #151522;
+  color: white;
+  font-size: 20px;
+  text-align: center;
+  outline: none;
+  margin: 15px 0;
+}
+
+input:focus {
+  border-color: #b58cff;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 13px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.mainButton {
+  background: #a66cff;
+  color: white;
+}
+
+.secondaryButton {
+  background: #393951;
+  color: white;
+}
+
+#restartBtn {
+  background: #4e9bff;
+  color: white;
+  display: none;
+  font-size: 19px;
+  padding: 15px 35px;
+}
+
+#message {
+  min-height: 28px;
+  font-size: 18px;
+  margin: 12px 0;
+}
+
+#gameOver {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: black;
+  z-index: 5;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+#oof {
+  font-size: 65px;
+  font-weight: bold;
+  display: none;
+}
+
+#ded {
+  font-size: 22px;
+  display: none;
+  margin: 15px;
+}
+
+#gameOverScore {
+  color: #aaa;
+  margin: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+  <h1>SPELL OR OOF</h1>
+
+  <div class="stats">
+    <div class="stat">
+      SCORE
+      <b id="score">0</b>
+    </div>
+
+    <div class="stat">
+      MISTAKES
+      <b id="mistakes">0/2</b>
+    </div>
+
+    <div class="stat">
+      LEVEL
+      <b id="level">1</b>
+    </div>
+
+    <div class="stat">
+      TIME
+      <b id="timer">30</b>
+    </div>
+  </div>
+
+  <p>Listen to the word. Type its plural!</p>
+
+  <button class="mainButton" onclick="playWord()">🔊 PLAY AUDIO</button>
+  <button class="secondaryButton" onclick="playWord()">REPEAT</button>
+
+  <input
+    id="answer"
+    type="text"
+    placeholder="Type the plural..."
+    autocomplete="off"
+    autocapitalize="none"
+    spellcheck="false"
+  >
+
+  <button class="mainButton" onclick="checkAnswer()">SUBMIT</button>
+
+  <div id="message"></div>
+</div>
+
+<div id="gameOver">
+  <div id="oof">OOF</div>
+  <div id="ded">welp I guess you ded lol</div>
+  <div id="gameOverScore"></div>
+  <button id="restartBtn" onclick="restartGame()">RESTART</button>
+</div>
+
+<script>
+// WORD BANK: singular word -> accepted plural spelling(s)
+const levels = [
+  // LEVEL 1
+  [
+    ["cat", ["cats"]],
+    ["dog", ["dogs"]],
+    ["apple", ["apples"]],
+    ["book", ["books"]],
+    ["chair", ["chairs"]],
+    ["box", ["boxes"]],
+    ["baby", ["babies"]],
+    ["bus", ["buses"]],
+    ["toy", ["toys"]],
+    ["dish", ["dishes"]]
+  ],
+
+  // LEVEL 2
+  [
+    ["church", ["churches"]],
+    ["city", ["cities"]],
+    ["knife", ["knives"]],
+    ["wolf", ["wolves"]],
+    ["leaf", ["leaves"]],
+    ["shelf", ["shelves"]],
+    ["tomato", ["tomatoes"]],
+    ["potato", ["potatoes"]],
+    ["hero", ["heroes"]],
+    ["echo", ["echoes"]]
+  ],
+
+  // LEVEL 3
+  [
+    ["child", ["children"]],
+    ["person", ["people", "persons"]],
+    ["mouse", ["mice"]],
+    ["tooth", ["teeth"]],
+    ["foot", ["feet"]],
+    ["goose", ["geese"]],
+    ["man", ["men"]],
+    ["woman", ["women"]],
+    ["ox", ["oxen"]],
+    ["die", ["dice"]]
+  ],
+
+  // LEVEL 4
+  [
+    ["cactus", ["cacti", "cactuses"]],
+    ["fungus", ["fungi", "funguses"]],
+    ["nucleus", ["nuclei"]],
+    ["radius", ["radii", "radiuses"]],
+    ["stimulus", ["stimuli"]],
+    ["syllabus", ["syllabi", "syllabuses"]],
+    ["analysis", ["analyses"]],
+    ["crisis", ["crises"]],
+    ["thesis", ["theses"]],
+    ["diagnosis", ["diagnoses"]]
+  ],
+
+  // LEVEL 5
+  [
+    ["phenomenon", ["phenomena"]],
+    ["criterion", ["criteria"]],
+    ["bacterium", ["bacteria"]],
+    ["curriculum", ["curricula", "curriculums"]],
+    ["datum", ["data"]],
+    ["medium", ["media", "mediums"]],
+    ["memorandum", ["memoranda", "memorandums"]],
+    ["appendix", ["appendices", "appendixes"]],
+    ["index", ["indices", "indexes"]],
+    ["vertex", ["vertices", "vertexes"]]
+  ],
+
+  // LEVEL 6
+  [
+    ["oasis", ["oases"]],
+    ["parenthesis", ["parentheses"]],
+    ["ellipsis", ["ellipses"]],
+    ["hypothesis", ["hypotheses"]],
+    ["synopsis", ["synopses"]],
+    ["diagnosis", ["diagnoses"]],
+    ["axis", ["axes"]],
+    ["basis", ["bases"]],
+    ["crisis", ["crises"]],
+    ["testis", ["testes"]]
+  ],
+
+  // LEVEL 7
+  [
+    ["alumnus", ["alumni"]],
+    ["alumna", ["alumnae"]],
+    ["fungus", ["fungi", "funguses"]],
+    ["genus", ["genera"]],
+    ["corpus", ["corpora", "corpuses"]],
+    ["stratum", ["strata"]],
+    ["bison", ["bison"]],
+    ["deer", ["deer"]],
+    ["species", ["species"]],
+    ["sheep", ["sheep"]]
+  ]
+];
+
+let score = 0;
+let mistakes = 0;
+let timeLeft = 30;
+let currentWord = null;
+let timer = null;
+let gameEnded = false;
+let usedWords = [];
+
+const answerInput = document.getElementById("answer");
+
+function getLevel() {
+  return Math.min(Math.floor(score / 5), levels.length - 1);
+}
+
+function normalize(text) {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[’']/g, "'")
+    .replace(/[.!?,]/g, "");
+}
+
+function chooseWord() {
+  const level = getLevel();
+  const wordList = levels[level];
+
+  let available = wordList.filter(
+    item => !usedWords.includes(item[0])
+  );
+
+  // When a level's words have all been used, allow them again.
+  if (available.length === 0) {
+    usedWords = [];
+    available = wordList;
+  }
+
+  const selected = available[
+    Math.floor(Math.random() * available.length)
+  ];
+
+  usedWords.push(selected[0]);
+  return selected;
+}
+
+function playWord() {
+  if (!currentWord || gameEnded) return;
+
+  if (!("speechSynthesis" in window)) {
+    document.getElementById("message").textContent =
+      "Audio is not supported in this browser.";
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(currentWord[0]);
+  speech.rate = 0.85;
+  speech.pitch = 1;
+
+  speechSynthesis.speak(speech);
+}
+
+function updateStats() {
+  document.getElementById("score").textContent = score;
+  document.getElementById("mistakes").textContent = mistakes + "/2";
+  document.getElementById("level").textContent = getLevel() + 1;
+  document.getElementById("timer").textContent = timeLeft;
+}
+
+function startRound() {
+  if (gameEnded) return;
+
+  clearInterval(timer);
+
+  currentWord = chooseWord();
+  timeLeft = 30;
+
+  answerInput.value = "";
+  answerInput.disabled = false;
+
+  document.getElementById("message").textContent = "";
+  updateStats();
+
+  playWord();
+
+  timer = setInterval(() => {
+    if (gameEnded) return;
+
+    timeLeft--;
+    updateStats();
+
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      makeMistake("TIME'S UP!");
+    }
+  }, 1000);
+}
+
+function checkAnswer() {
+  if (gameEnded || !currentWord) return;
+
+  const typed = normalize(answerInput.value);
+
+  if (!typed) return;
+
+  const acceptedAnswers = currentWord[1].map(normalize);
+
+  if (acceptedAnswers.includes(typed)) {
+    clearInterval(timer);
+
+    score++;
+    document.getElementById("message").textContent = "CORRECT! 🎉";
+
+    answerInput.disabled = true;
+    updateStats();
+
+    setTimeout(() => {
+      if (!gameEnded) startRound();
+    }, 700);
+
+  } else {
+    clearInterval(timer);
+    makeMistake("WRONG! The answer was " + currentWord[1][0] + ".");
+  }
+}
+
+function makeMistake(message) {
+  if (gameEnded) return;
+
+  mistakes++;
+  updateStats();
+
+  answerInput.disabled = true;
+  document.getElementById("message").textContent = message;
+
+  if (mistakes >= 2) {
+    endGame();
+  } else {
+    setTimeout(() => {
+      if (!gameEnded) startRound();
+    }, 1200);
+  }
+}
+
+function endGame() {
+  gameEnded = true;
+  clearInterval(timer);
+  speechSynthesis.cancel();
+
+  document.getElementById("gameOver").style.display = "flex";
+  document.getElementById("gameOverScore").textContent =
+    "Final score: " + score;
+
+  setTimeout(() => {
+    document.getElementById("oof").style.display = "block";
+  }, 1200);
+
+  setTimeout(() => {
+    document.getElementById("ded").style.display = "block";
+  }, 3200);
+
+  setTimeout(() => {
+    document.getElementById("restartBtn").style.display = "inline-block";
+  }, 5200);
+}
+
+function restartGame() {
+  clearInterval(timer);
+  speechSynthesis.cancel();
+
+  score = 0;
+  mistakes = 0;
+  timeLeft = 30;
+  currentWord = null;
+  gameEnded = false;
+  usedWords = [];
+
+  document.getElementById("gameOver").style.display = "none";
+  document.getElementById("oof").style.display = "none";
+  document.getElementById("ded").style.display = "none";
+  document.getElementById("restartBtn").style.display = "none";
+
+  answerInput.disabled = false;
+  updateStats();
+  startRound();
+}
+
+answerInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    checkAnswer();
+  }
+});
+
+startRound();
+</script>
+
+</body>
+</html>
